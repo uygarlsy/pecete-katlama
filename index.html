@@ -31,6 +31,9 @@ header p{margin:6px 0 0;max-width:68ch;color:#d5e8e6}
 .views{position:absolute;left:0;right:0;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding-inline:12px}
 .views button{min-height:44px;padding:0 14px;border:0;border-radius:4px;background:#0a353bdd;color:#fff;cursor:pointer}
 .views button[aria-pressed=true]{background:#fff;color:#11282c;font-weight:600}
+#rot{display:none;position:absolute;top:12px;right:12px;min-height:44px;padding:0 16px;border:2px solid #fff;border-radius:4px;background:#0a353bdd;color:#fff;font-weight:600;cursor:pointer}
+#rot[aria-pressed=true]{background:#f2c230;border-color:#f2c230;color:#11282c}
+@media(any-pointer:coarse){#rot{display:block}}
 .ctl{background:var(--field)}
 .ctl .in{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:12px}
 .ctl button{min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:var(--bg);cursor:pointer}
@@ -40,9 +43,9 @@ header p{margin:6px 0 0;max-width:68ch;color:#d5e8e6}
 .ctl input[type=checkbox]{width:20px;height:20px;accent-color:var(--red)}
 .ctl output{font-variant-numeric:tabular-nums;color:var(--soft);min-width:9em}
 </style>
-<header><div class="in"><h1>1/4 peçete katlama grubu</h1>
-<p>Tek ağ üçgen sehpada boyuna katlanır, katlama silindirlerinde bıçak ve klapeyle tam ende zikzak katlanır. Pusher'lar kâğıdı silindirden ayırıp istife iter, şerit testere istifi ortadan bölünce her kat ayrı bir peçete olur.</p></div></header>
+<header><div class="in"><h1>1/4 peçete katlama grubu</h1></div></header>
 <div id="stage"><div id="wait">3B model yükleniyor…</div>
+<button id="rot" aria-pressed="false">Modeli döndür</button>
 <div class="views" id="views"></div></div>
 <div class="ctl"><div class="in">
 <button id="play">Durdur</button>
@@ -1212,8 +1215,11 @@ ren.setPixelRatio(Math.min(2,devicePixelRatio));ren.outputEncoding=T.sRGBEncodin
 st.prepend(ren.domElement);$('wait').remove();
 const sc=new T.Scene();sc.background=new T.Color('#0f4a52');
 const cam=new T.PerspectiveCamera(30,1,20,8000),ctl=new T.OrbitControls(cam,ren.domElement);
-ctl.enableDamping=true;ctl.enableZoom=false;ctl.minDistance=250;ctl.maxDistance=4500;
-ren.domElement.addEventListener('pointerdown',()=>{ctl.enableZoom=true;fly=null});st.addEventListener('pointerleave',()=>ctl.enableZoom=false);
+ctl.enableDamping=true;ctl.maxPolarAngle=PI*.48;ctl.enableZoom=false;ctl.minDistance=250;ctl.maxDistance=4500;
+// dokunmatikte parmak sayfayı kaydırır; döndürme düğmeyle açılır. Fare her zaman döndürür
+let rot=false;const rb=$('rot'),setRot=v=>{rot=v;rb.setAttribute('aria-pressed',v);rb.textContent=v?'Döndürmeyi kapat':'Modeli döndür';ren.domElement.style.touchAction=v?'none':'pan-y pinch-zoom'};setRot(false);rb.onclick=()=>setRot(!rot);
+st.addEventListener('pointerdown',e=>{ctl.enabled=e.pointerType!=='touch'||rot},true);
+ren.domElement.addEventListener('pointerdown',()=>{if(ctl.enabled){ctl.enableZoom=true;fly=null}});st.addEventListener('pointerleave',()=>ctl.enableZoom=false);
 sc.add(new T.HemisphereLight('#ffffff','#5f8f94',.8));
 const sun=new T.DirectionalLight('#fff',.72);sun.position.set(750,1600,800);sun.target.position.set(750,0,0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;sun.shadow.normalBias=1.2;
 Object.assign(sun.shadow.camera,{left:-1300,right:1300,top:900,bottom:-900,near:100,far:3500});sc.add(sun,sun.target);
