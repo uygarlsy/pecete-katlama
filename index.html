@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Peçete Katlama">
-<meta name="claude:search" content="1/4 peçete makinesi katlama grubunun etkileşimli 3B animasyonu. Tek ağ üçgen sehpada boyuna katlanır, iki katlama silindiri arasında bıçak ve klapeyle tam ende zikzak katlanır, şerit testere istifi ortadan iki peçete hattına keser; pusher kolları kâğıdı silindirden ayırır. Oynat, yavaşlat, adım adım ilerlet, kamera seç; altta faz diyagramı ve çap hesabı vardır. Napkin folding machine with band saw.">
+<meta name="claude:search" content="1/4 peçete makinesi katlama grubunun etkileşimli 3B animasyonu. Tek ağ üçgen sehpada boyuna katlanır, iki katlama silindiri arasında bıçak ve klapeyle tam ende zikzak katlanır, şerit testere istifi ortadan iki peçete hattına keser; pusher kolları kâğıdı silindirden ayırır. Oynat, yavaşlat, adım adım ilerlet, kamera seç; altta faz diyagramı vardır. Napkin folding machine with band saw.">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a2a30);--ink:light-dark(#11282c,#eef5f3);--soft:light-dark(#4b6267,#a9c4c5);--line:light-dark(#cfdadb,#2a5159);--field:light-dark(#e3efec,#103a42);--red:light-dark(#d23a22,#ff7a60);--stage:#0f4a52;--bar:light-dark(#0f4a52,#8fd0cb)}
@@ -72,29 +72,6 @@ section p{max-width:70ch;margin:0 0 16px}
 <section><div class="in"><h2>Silindirlerin faz diyagramı</h2>
 <p>Açılar katlama silindirinin dönüşüdür. Bir turda iki kat, yani iki peçete oluşur. Diyagramı sağa sola sürükleyerek makineyi elle çevirebilirsiniz.</p>
 <div id="tl"></div></div></section>
-
-<style>
-.calc{background:var(--field)}
-.calc form{display:flex;flex-wrap:wrap;gap:14px 24px;margin-bottom:18px}
-.calc form label{display:grid;gap:4px;font-weight:500}
-.calc input{min-height:44px;width:170px;font-size:16px;padding:0 10px;background:var(--bg);border:1px solid var(--line);border-radius:4px}
-.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 24px;margin:0}
-.res div{border-top:2px solid var(--bar);padding-top:8px}
-.res dt{color:var(--soft);line-height:1.25}.res dd{margin:2px 0 0;font:600 28px/1.1 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums}
-ul{margin:0;padding-left:20px;max-width:75ch}li{margin-bottom:6px}
-</style>
-<section class="calc"><div class="in"><h2>Ölçüye göre silindirler</h2>
-<p>Her silindirde karşılıklı bir bıçak ve bir klape vardır; çevre iki açık peçete boyudur. Testere kaybı ve kâğıt kalınlığı payı eklenmemiştir.</p>
-<form id="f"><label for="len">Açık peçete, kare (mm)<input id="len" type="number" inputmode="numeric" min="150" max="500" value="300"></label>
-<label for="rate">Hız (adet/dk)<input id="rate" type="number" inputmode="numeric" min="10" max="3000" value="600"></label></form>
-<dl class="res" id="res"></dl></div></section>
-<section><div class="in"><h2>Modeldeki kabuller</h2>
-<ul><li>Videolardan alınanlar: tek ağ ve üçgen sehpa, iki kahverengi çekme merdanesi, düşey eksenli eş iki katlama silindiri, tam en istif, ortadaki şerit testere, arkasındaki ayırma plakası ve iki yandaki parmaklı zincir.</li>
-<li>Katlama silindirinin kesiti, bıçak, klape, çeneler ve pusher'lar CAD videosundan ölçeklendi. Pusher hareketi videodaki silindir açısına göre ölçüldü: turda bir salınım yapar, klape temas noktasını 264° geçince en dışarıdadır.</li>
-<li>Kırmızı ve yeşil baskı yalnızca peçeteleri izlemek içindir: kırmızılar 1. hatta, yeşiller 2. hatta çıkar.</li>
-<li>Animasyon 300 × 300 mm açık, 150 × 150 mm katlı peçeteyle çizildi. Silindir çevresi iki kat boyundan hesaplandı.</li>
-<li>Kâğıt kalınlığı ve istif ilerlemesi görünsün diye büyütüldü. Kâğıdın serbest hareketi basit bir şerit benzetimidir.</li>
-<li>Klape videoda hareket etmediği için açılma ve kapanma açıları kabuldür: 0°'de kapanır, 130°'de bırakır. Klape kamı ve testere kasnağı da temsilidir.</li></ul></div></section>
 
 <script>/**
  * @license
@@ -1196,11 +1173,7 @@ const klp=a=>{a=mod(a+40,2*HL)-40;return sm(a,3,12)*(1-sm(a,SR-8,SR+2))};
 const pc=s=>(s-TMIN)/(TMAX-TMIN)*100,rows=[['1. silindirin bıçağı iter',[[-10,10,'r']]],['2. silindirin klapesi kapalı',[[6,SR]]],['2. silindirin pusher\'ı dışarıda',[[TMIN,2.5],[277.5,TMAX]]],['2. silindirin bıçağı iter',[[290,310,'r']]],['1. silindirin klapesi kapalı',[[306,300+SR]]],['1. silindirin pusher\'ı dışarıda',[[-22.5,302.5]]],['Şerit testere keser',[[TMIN,TMAX]]]];
 $('tl').innerHTML=rows.map(([n,b])=>`<div class="row"><b>${n}</b><div class="trk">${b.map(([x,y,c])=>`<i class="${c||''}" style="left:${pc(x)}%;width:${pc(y)-pc(x)}%"></i>`).join('')}</div></div>`).join('')+`<div class="row ax"><b></b><div class="trk">${[0,90,180,270].map(d=>`<span style="left:${pc(d*R*PI/180)}%">${d}°</span>`).join('')}</div></div><div id="cur"><i></i></div>`;
 const curs=[...$('cur').children];
-// Hesap
 const nf=(v,d=0)=>v.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
-function calc(){const l=+$('len').value,n=+$('rate').value;if(!(l>0&&n>0)){$('res').innerHTML='<div><dt>Ölçü ve hız için sıfırdan büyük değer girin.</dt></div>';return}
- $('res').innerHTML=[['Ağ eni (açık)',nf(l)+' mm'],['Ağ hızı',nf(l*n/1000,1)+' m/dk'],['Katlama silindirleri',`2 × Ø${nf(2*l/PI,1)}`],['Silindir devri',nf(n/2)+' d/dk'],['Testereden önce istif eni',nf(l)+' mm'],['Testereden sonra','2 × '+nf(l/2,l%2?1:0)+' mm'],['Her hattın verimi',nf(n/2)+' adet/dk'],['Peçete başına süre',nf(60000/n)+' ms']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}
-$('f').addEventListener('input',calc);$('f').addEventListener('submit',e=>e.preventDefault());calc();
 
 let S=2085,run=!matchMedia('(prefers-reduced-motion:reduce)').matches,view='genel';
 const setRun=v=>{run=v;$('play').textContent=v?'Durdur':'Oynat'};setRun(run);
@@ -1344,7 +1317,7 @@ function tick(t){const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;if(run)
  if(!stop)requestAnimationFrame(tick)}
 let stop=false;requestAnimationFrame(tick);
 }
-function boot(d){if(d&&typeof d.S==='number'){S=d.S;$('len').value=d.l;$('rate').value=d.n;calc();setRun(d.run)}
+function boot(d){if(d&&typeof d.S==='number'){S=d.S;setRun(d.run)}
  try{main()}catch(e){console.error(e);const q=$('wait')||Object.assign(document.createElement('div'),{id:'wait'});q.textContent='3B görünüm bu tarayıcıda açılamadı. WebGL desteği olan güncel bir tarayıcı deneyin.';$('stage').append(q)}}
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,run,l:$('len').value,n:$('rate').value}));hot?.ready?hot.ready(boot):boot(hot?.data);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,run}));hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script></body></html>
